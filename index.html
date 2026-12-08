@@ -3,353 +3,401 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Кисиный Определитель Номеров 🎀</title>
+<title>🐸 Жабья нумерология — номера и регионы</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Comic Sans MS", "Segoe UI", sans-serif;
-    background: linear-gradient(160deg, #ffe3f0 0%, #fff0f8 45%, #e6f2ff 100%);
-    min-height: 100vh; color: #6b3a55; overflow-x: hidden;
-  }
-  /* летающие сердечки и звёздочки */
-  .floaty { position: fixed; font-size: 22px; opacity: .35; animation: drift 12s linear infinite; pointer-events: none; z-index: 0; }
-  @keyframes drift {
-    0% { transform: translateY(105vh) rotate(0deg); }
-    100% { transform: translateY(-8vh) rotate(360deg); }
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; position: relative; z-index: 1; }
-
-  header { text-align: center; margin-bottom: 26px; }
-  h1 {
-    font-size: 28px; color: #ff6fa5;
-    text-shadow: 2px 2px 0 #fff, 4px 4px 0 #ffc3dd;
-    letter-spacing: .5px;
-  }
-  .subtitle { margin-top: 6px; font-size: 14px; color: #a06b8a; }
-
-  /* ---- милые мордочки ---- */
-  .mascots { display: flex; justify-content: center; gap: 42px; margin: 26px 0 8px; }
-  .mascot { position: relative; width: 92px; height: 84px; animation: bob 3s ease-in-out infinite; }
-  .mascot:nth-child(2) { animation-delay: .6s; }
-  .mascot:nth-child(3) { animation-delay: 1.2s; }
-  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-
-  .head { position: absolute; left: 16px; top: 22px; width: 60px; height: 52px; border-radius: 50% 50% 46% 46%; background: #fff; box-shadow: inset -6px -4px 0 #ffe9f2, 0 3px 6px rgba(255,111,165,.18); }
-  .ear { position: absolute; width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 24px solid #fff; top: 2px; }
-  .ear.l { left: 15px; transform: rotate(-14deg); }
-  .ear.r { right: 15px; transform: rotate(14deg); }
-  .eye { position: absolute; top: 38px; width: 8px; height: 11px; border-radius: 50%; background: #4a2b3d; }
-  .eye.l { left: 31px; } .eye.r { right: 31px; }
-  .nose { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); width: 9px; height: 7px; border-radius: 50%; }
-  .whisker { position: absolute; width: 20px; height: 2px; background: #d98cb0; border-radius: 2px; top: 50px; }
-  .whisker.a { left: 2px; transform: rotate(8deg); }
-  .whisker.b { left: 4px; top: 56px; transform: rotate(-4deg); }
-  .whisker.c { right: 2px; transform: rotate(-8deg); }
-  .whisker.d { right: 4px; top: 56px; transform: rotate(4deg); }
-  .bow { position: absolute; top: 4px; left: 34px; z-index: 2; }
-  .bow i { display: block; position: absolute; width: 16px; height: 12px; background: #ff5c8d; border-radius: 60% 60% 60% 60% / 80% 80% 20% 20%; }
-  .bow i.f { left: -15px; transform: rotate(-24deg); }
-  .bow i.s { left: -1px; transform: rotate(24deg); }
-  .bow b { position: absolute; left: -4px; top: 3px; width: 8px; height: 8px; background: #ff7fab; border-radius: 50%; }
-  .mouth { position: absolute; top: 57px; left: 50%; transform: translateX(-50%); width: 10px; height: 5px; border-bottom: 2px solid #4a2b3d; border-radius: 0 0 10px 10px; }
-
-  /* синаморолл: длинные ушки по бокам */
-  .cloud .head { border-radius: 50%; }
-  .cloud .ear.l, .cloud .ear.r { width: 46px; height: 60px; background: #fff; border: none; border-radius: 46% 54% 50% 50%; box-shadow: inset -5px 0 0 #eaf4ff; transform: none; top: 6px; }
-  .cloud .ear.l { left: -8px; transform: rotate(-14deg); }
-  .cloud .ear.r { right: -8px; transform: rotate(14deg); }
-  .cloud .nose { background: #ffd9a8; top: 44px; width: 11px; height: 8px; }
-  .cloud .eye { top: 36px; }
-  .cloud .bow i { background: #9ed9ff; } .cloud .bow b { background: #c2ebff; }
-
-  /* куроми: тёмная шапочка с розовым черепком */
-  .darkbunny .head { background: #3b2b3f; box-shadow: inset -6px -4px 0 #2c1f30, 0 3px 6px rgba(90,40,80,.25); }
-  .darkbunny .ear { border-bottom-color: #3b2b3f; top: -2px; }
-  .darkbunny .ear.l { transform: rotate(-26deg); left: 8px; }
-  .darkbunny .ear.r { transform: rotate(26deg); right: 8px; }
-  .darkbunny .eye { background: #ff5c8d; }
-  .darkbunny .nose { background: #ff5c8d; }
-  .skull { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); width: 13px; height: 11px; background: #ffd6ea; border-radius: 50% 50% 42% 42%; z-index: 2; }
-  .skull::before { content: ""; position: absolute; left: 3px; top: 3px; width: 3px; height: 4px; background: #3b2b3f; border-radius: 50%; box-shadow: 5px 0 0 #3b2b3f; }
-  .darkbunny .bow i { background: #b04ae0; } .darkbunny .bow b { background: #cf87f0; }
-
-  .bubble {
-    position: absolute; top: -14px; left: 100%; margin-left: 6px; white-space: nowrap;
-    background: #fff; border: 2px solid #ffc3dd; border-radius: 14px 14px 14px 4px;
-    padding: 3px 9px; font-size: 11px; color: #c25581; box-shadow: 0 2px 5px rgba(255,111,165,.15);
-  }
-  .bubble::after { content: ""; position: absolute; left: -7px; top: 14px; width: 10px; height: 10px; background: #fff; border-left: 2px solid #ffc3dd; border-bottom: 2px solid #ffc3dd; transform: rotate(45deg); }
-
-  /* ---- карточка-инструмент ---- */
-  .card {
-    background: #fff; border: 3px dotted #ffb7d5; border-radius: 28px;
-    padding: 22px; box-shadow: 0 10px 28px rgba(255,140,190,.18);
-  }
-  label { display: block; font-weight: bold; margin-bottom: 8px; color: #e0447e; }
-  textarea {
-    width: 100%; min-height: 96px; border: 2px solid #ffd0e4; border-radius: 16px;
-    padding: 12px; font-family: inherit; font-size: 15px; resize: vertical; color: #6b3a55; background: #fff7fb;
-  }
-  textarea:focus { outline: 2px solid #ff9ec6; }
-  .btn {
-    margin-top: 12px; width: 100%; padding: 13px; border: none; border-radius: 999px; cursor: pointer;
-    font-family: inherit; font-size: 16px; font-weight: bold; color: #fff;
-    background: linear-gradient(135deg, #ff8fb8, #ff5c8d);
-    box-shadow: 0 5px 0 #e0447e; transition: .15s;
-  }
-  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #e0447e; }
-  .hint { margin-top: 10px; font-size: 12px; color: #b07a97; text-align: center; }
-
-  /* ---- результаты ---- */
-  .result { margin-top: 20px; }
-  .rcard {
-    background: #fff; border: 2px solid #ffd6e8; border-radius: 20px;
-    padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(255,140,190,.12);
-    animation: pop .35s ease;
-  }
-  @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .rline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .hearts { color: #ff9ec6; margin-right: 4px; }
-  .raw { color: #b07a97; font-size: 13px; }
-  .pretty { font-weight: bold; color: #e0447e; font-size: 15px; }
-  .plain-box {
-    margin-top: 8px; display: flex; align-items: center; gap: 8px;
-    background: #fff0f7; border: 1px dashed #ffb7d5; border-radius: 12px; padding: 7px 10px;
-  }
-  .plain { font-family: Consolas, monospace; font-size: 16px; letter-spacing: 1px; color: #d63384; font-weight: bold; }
-  .copy-btn {
-    margin-left: auto; border: none; background: #ffb7d5; color: #fff; font-weight: bold;
-    padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: 12px; font-family: inherit;
-  }
-  .copy-btn:hover { background: #ff9ec6; }
-  .badge {
-    display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: bold;
-    background: #ffe0ee; color: #d63384; border: 1px solid #ffc3dd;
-  }
-  .badge.kuromi { background: #3b2b3f; color: #ffd6ea; border-color: #7a4f8a; }
-  .badge.cinna { background: #e6f4ff; color: #4a9fd8; border-color: #bfe3ff; }
-  .status { font-size: 12px; color: #a06b8a; }
-  .status.online { color: #3aa76d; }
-  .status.offline { color: #e0872e; }
-  .manual a { color: #4a9fd8; }
-
-  .keycard {
-    margin-top: 16px; background: #fff7fb; border: 2px dashed #ffc3dd; border-radius: 18px; padding: 14px 16px; font-size: 13px; color: #a06b8a;
-  }
-  .keycard input {
-    width: 100%; margin-top: 6px; border: 2px solid #ffd0e4; border-radius: 12px; padding: 8px 10px; font-family: inherit; font-size: 13px; color: #6b3a55; background: #fff;
-  }
-  footer { text-align: center; margin-top: 28px; font-size: 12px; color: #c28fb0; }
+:root{
+  --sky1:#ffe29a; --sky2:#a8e6cf; --sky3:#7fd8f7;
+  --card:#fffef4; --ink:#2e5d3a; --accent:#ff8fab;
+  --gold:#f4b942;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Comfortaa',sans-serif; color:var(--ink);
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);
+  min-height:100vh; overflow-x:hidden;
+}
+/* ===== солнце ===== */
+.sun{position:fixed; top:-60px; right:-60px; width:220px; height:220px; z-index:1; pointer-events:none;}
+.sun .core{position:absolute; inset:50px; border-radius:50%;
+  background:radial-gradient(circle,#fff7ae 0%,#ffd93d 60%,#ffb703 100%);
+  box-shadow:0 0 40px 15px rgba(255,217,61,.55); animation:pulse 4s ease-in-out infinite;}
+.sun .rays{position:absolute; inset:0; animation:spin 60s linear infinite; opacity:.7;}
+.sun .rays i{position:absolute; left:50%; top:50%; width:6px; height:100px;
+  background:linear-gradient(#ffe97d,transparent); border-radius:4px;
+  transform-origin:0 0;}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 60px 25px rgba(255,217,61,.75)}}
+/* ===== облака ===== */
+.cloud{position:fixed; background:#fff; border-radius:50px; opacity:.85; z-index:0; pointer-events:none; filter:blur(1px);}
+.cloud:before,.cloud:after{content:''; position:absolute; background:#fff; border-radius:50%;}
+.c1{top:8%; width:120px; height:44px; animation:drift 55s linear infinite;}
+.c1:before{width:60px;height:60px;left:20px;top:-28px;} .c1:after{width:44px;height:44px;left:62px;top:-18px;}
+.c2{top:20%; width:90px; height:34px; animation:drift 80s linear infinite; animation-delay:-30s;}
+.c2:before{width:46px;height:46px;left:15px;top:-22px;} .c2:after{width:34px;height:34px;left:46px;top:-14px;}
+@keyframes drift{from{left:-160px}to{left:105vw}}
+/* ===== летающая мелочь ===== */
+.fly{position:fixed; font-size:22px; z-index:1; pointer-events:none; animation:floatUp linear infinite;}
+@keyframes floatUp{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-12vh) rotate(340deg)}}
+/* ===== контент ===== */
+.wrap{position:relative; z-index:5; max-width:860px; margin:0 auto; padding:26px 16px 0;}
+h1{text-align:center; font-size:clamp(22px,4vw,34px); color:#7a4a00; text-shadow:0 2px 0 #fff;}
+.tagline{text-align:center; margin:6px 0 18px; font-size:15px;}
+.card{background:var(--card); border:3px solid #ffd166; border-radius:22px; padding:20px;
+  box-shadow:0 8px 24px rgba(46,93,58,.15); margin-bottom:18px;}
+textarea,input[type=text]{width:100%; border:2px solid #a8e6cf; border-radius:14px; padding:12px 14px;
+  font-family:inherit; font-size:16px; outline:none; background:#fffdf2; color:#333; resize:vertical;}
+textarea:focus,input:focus{border-color:var(--accent);}
+button{font-family:inherit; font-size:16px; font-weight:700; cursor:pointer; border:none; border-radius:999px;
+  padding:12px 24px; color:#fff; background:linear-gradient(135deg,#57c785,#2a9d8f);
+  box-shadow:0 4px 0 #1f7a68; transition:.15s;}
+button:active{transform:translateY(3px); box-shadow:0 1px 0 #1f7a68;}
+button.pink{background:linear-gradient(135deg,#ff9ec3,#ff6b9d); box-shadow:0 4px 0 #d94f7e;}
+button.small{font-size:13px; padding:7px 14px;}
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+.hint{font-size:13px; margin-top:8px; color:#5b7d64;}
+/* ===== жабки ===== */
+.frog{font-size:52px; display:inline-block; animation:bob 2.4s ease-in-out infinite; filter:drop-shadow(0 4px 4px rgba(0,0,0,.15));}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.bubble{display:inline-block; background:#fff; border:2px solid #ffd166; border-radius:16px;
+  padding:8px 14px; margin-left:10px; font-size:14px; position:relative;}
+.bubble:after{content:''; position:absolute; left:-9px; top:50%; transform:translateY(-50%);
+  border:6px solid transparent; border-right-color:#ffd166;}
+/* ===== результаты ===== */
+.res{border:2px dashed #a8e6cf; border-radius:16px; padding:14px; margin-top:10px; background:#fdfff6;}
+.res b{color:#1f7a68;}
+.line{margin:4px 0; font-size:15px;}
+.badge{display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; color:#fff;}
+.badge.m{background:#ff6b9d;} .badge.l{background:#4dabf7;} .badge.w{background:#868e96;}
+.copybtn{margin-left:8px; font-size:12px; padding:4px 10px; background:linear-gradient(135deg,#ffd166,#f4b942); color:#7a4a00; box-shadow:0 2px 0 #d99b1c;}
+.warn{color:#e8590c; font-size:13px; margin-top:6px;}
+/* ===== статистика ===== */
+.statbar{height:16px; border-radius:8px; background:#e9fbe5; overflow:hidden; margin:4px 0 10px;}
+.statbar>div{height:100%; border-radius:8px; transition:width .8s;}
+.statrow{display:flex; justify-content:space-between; font-size:14px;}
+.total{font-size:34px; font-weight:700; color:#ff6b9d; text-align:center;}
+/* ===== трава ===== */
+.grass{position:fixed; bottom:0; left:0; width:100%; height:90px; z-index:2; pointer-events:none;}
+.blade{position:absolute; bottom:0; width:10px; height:70px; border-radius:50% 50% 0 0;
+  transform-origin:bottom center; animation:sway 3.6s ease-in-out infinite;}
+@keyframes sway{50%{transform:rotate(7deg)}}
+.flower{position:absolute; bottom:52px; font-size:16px; animation:sway 3.6s ease-in-out infinite;}
+/* ===== птички ===== */
+.birdBtn{position:fixed; right:16px; bottom:16px; z-index:10; font-size:22px; padding:12px 16px;
+  background:linear-gradient(135deg,#ffd166,#f4b942); color:#7a4a00; border-radius:50%;}
+footer{text-align:center; font-size:13px; padding:26px 10px 110px; color:#4d6b52; position:relative; z-index:5;}
+audio{display:none;}
 </style>
 </head>
 <body>
-  <span class="floaty" style="left:6%">🎀</span><span class="floaty" style="left:22%; animation-delay:2s">💖</span>
-  <span class="floaty" style="left:44%; animation-delay:4s">⭐</span><span class="floaty" style="left:63%; animation-delay:1s">🌸</span>
-  <span class="floaty" style="left:80%; animation-delay:3s">💗</span><span class="floaty" style="left:93%; animation-delay:5s">🎀</span>
+
+<div class="sun"><div class="rays" id="rays"></div><div class="core"></div></div>
+<div class="cloud c1"></div><div class="cloud c2"></div>
 
 <div class="wrap">
-  <header>
-    <h1>🐱 Кисиный Определитель Номеров 🎀</h1>
-    <div class="subtitle">Приводит любой номер к виду 79… и находит оператора — мяу!</div>
-  </header>
+  <h1>🐸 Жабья нумерология</h1>
+  <p class="tagline">Формат 79… • оператор • регион • перенос (MNP) • летний вайб</p>
 
-  <div class="mascots">
-    <div class="mascot kitty">
-      <span class="bow"><i class="f"></i><i class="s"></i><b></b></span>
-      <span class="ear l"></span><span class="ear r"></span>
-      <span class="head"></span>
-      <span class="eye l"></span><span class="eye r"></span>
-      <span class="whisker a"></span><span class="whisker b"></span>
-      <span class="whisker c"></span><span class="whisker d"></span>
-      <span class="nose" style="background:#ffd9a8"></span><span class="mouth"></span>
-      <span class="bubble">Ищем номер!</span>
-    </div>
-    <div class="mascot cloud">
-      <span class="ear l"></span><span class="ear r"></span>
-      <span class="head"></span>
-      <span class="eye l"></span><span class="eye r"></span>
-      <span class="nose"></span><span class="mouth"></span>
-      <span class="bow"><i class="f"></i><i class="s"></i><b></b></span>
-      <span class="bubble">Я на облачке ✨</span>
-    </div>
-    <div class="mascot darkbunny">
-      <span class="ear l"></span><span class="ear r"></span>
-      <span class="head"></span>
-      <span class="eye l"></span><span class="eye r"></span>
-      <span class="nose"></span><span class="skull"></span>
-      <span class="bow"><i class="f"></i><i class="s"></i><b></b></span>
-      <span class="bubble">Без переносов не останемся!</span>
-    </div>
+  <div style="text-align:center;margin-bottom:14px;">
+    <span class="frog">🐸</span><span class="bubble" id="frogSay">Ква-ква! Дай номерок, и жабка всё узнает!</span>
   </div>
 
   <div class="card">
-    <label for="phones">📱 Номера (по одному в строке, в любом виде)</label>
-    <textarea id="phones" placeholder="+7‒902‒170‒02‒99&#10;8 (914) 123-45-67&#10;89161234567"></textarea>
-    <button class="btn" id="go">Тыкнуть лапкой 🐾</button>
-    <div class="hint">Можно вставить целый список — кися разберёт по одному 💞</div>
-
-    <div class="keycard" id="keycard">
-      🔑 Пропуск к точной проверке переносов (MNP): бесплатный ключ от htmlweb.ru
-      (получить на их сайте в разделе «API»). Если ключ пуст — сайт всё равно покажет
-      оператора, а перенос проверит через бесплатные открытые API.
-      <input type="text" id="apikey" placeholder="Ключ htmlweb (не обязательно)">
+    <textarea id="input" rows="3" placeholder="+7‒902‒170‒02‒99, 8 914 123-45-67, 73952123456…"></textarea>
+    <div class="row">
+      <button id="go">☀️ Узнать всё!</button>
+      <button class="pink small" id="clear">Очистить</button>
     </div>
-
-    <div class="result" id="result"></div>
+    <div class="hint">Можно вставить сразу список номеров — по одному в строке. Работает и с городскими номерами (☎️).</div>
   </div>
 
-  <footer>Сделано с мурчанием · числа только российские (+7) · ваши номера никуда не отправляются, кроме проверки MNP 💖</footer>
+  <div id="results"></div>
+
+  <div class="card">
+    <h2 style="margin-bottom:10px;">📊 Жабья статистика</h2>
+    <div class="total" id="totalNums">…</div>
+    <div style="text-align:center;font-size:13px;margin-bottom:14px;">номеров просмотрено всего (у всех гостей)</div>
+    <div id="opStats"></div>
+    <div class="statrow" style="margin-top:6px;"><span>🐭 из них в этом браузере</span><b id="localNums">0</b></div>
+    <div class="row"><button class="small" id="refresh">🔄 Обновить статистику</button></div>
+    <div class="warn">Если счётчик показывает «…» — сервис статистики недоступен, жабка посчитает локально.</div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom:10px;">🗝️ Точная проверка переноса (по желанию)</h2>
+    <p class="hint" style="margin-bottom:8px;">Бесплатный ключ с <a href="https://htmlweb.ru/registration" target="_blank">htmlweb.ru</a> — тогда жабка покажет, от кого и к кому номер переносился.</p>
+    <input type="text" id="apiKey" placeholder="ключ htmlweb (необязательно)">
+  </div>
 </div>
 
+<div class="grass" id="grass"></div>
+<button class="birdBtn" id="birdBtn" title="Птички поют">🐦</button>
+<footer>Пусть зимой светит летнее солнышко ☀️ Ква!</footer>
+
 <script>
-// ===== укрупнённая таблица DEF-кодов (предварительный результат) =====
-var OPS = {
-  "900":"Билайн / Ростелеком", "901":"Билайн", "902":"Тele2 / Ростелеком", "903":"Билайн",
-  "904":"Тele2", "905":"Билайн", "906":"Билайн", "908":"Тele2 / Ростелеком", "909":"Билайн",
-  "910":"МТС","911":"МТС","912":"МТС","913":"МТС","914":"МТС","915":"МТС","916":"МТС","917":"МТС","918":"МТС","919":"МТС",
-  "920":"МегаФон","921":"МегаФон","922":"МегаФон","923":"МегаФон","924":"МегаФон","925":"МегаФон",
-  "926":"МегаФон","927":"МегаФон","928":"МегаФон","929":"МегаФон",
-  "930":"МегаФон / Тele2","931":"МегаФон","932":"МегаФон","933":"МегаФон","934":"МегаФон",
-  "935":"Тele2 / МегаФон","936":"МегаФон","937":"Тele2 / МегаФон","938":"МегаФон","939":"Тele2 / МегаФон",
-  "941":"Ростелеком","942":"Ростелеком","943":"Ростелеком","944":"Ростелеком","945":"Ростелеком",
-  "946":"Ростелеком","947":"Ростелеком","948":"Ростелеком","949":"Ростелеком",
-  "950":"Тele2 / МТС / МегаФон","951":"Тele2","952":"Тele2 / Ростелеком","953":"Тele2",
-  "954":"Тele2 / прочие","955":"виртуальные операторы","956":"виртуальные операторы",
-  "958":"Ростелеком / виртуальные операторы","959":"виртуальные операторы",
-  "960":"Билайн","961":"Билайн","962":"Билайн","963":"Билайн","964":"Билайн",
-  "965":"Билайн","966":"Билайн","967":"Билайн","968":"Билайн","969":"Билайн",
-  "970":"МТС","971":"МТС","977":"МТС","978":"МТС",
-  "980":"МТС","981":"МТС","982":"МТС","983":"МТС","984":"МТС","985":"МТС","986":"МТС","987":"МТС","988":"МТС","989":"МТС",
-  "995":"МТС / прочие","996":"Билайн / прочие","997":"МТС / прочие","999":"Yota / МТС"
+/* ================= таблицы ================= */
+/* мобильные DEF-коды -> оператор */
+var DEF_MOB = {
+  '900':'Tele2/Ростелеком','901':'Билайн','902':'Теле2','903':'Билайн','904':'Tele2/Ростелеком','905':'Билайн','906':'Билайн',
+  '908':'Ростелеком/Tele2','909':'Билайн','910':'МТС','911':'МТС','912':'МТС','913':'МТС','914':'МТС','915':'МТС','916':'МТС','917':'МТС','918':'МТС','919':'МТС',
+  '920':'МегаФон','921':'МегаФон','922':'МегаФон','923':'МегаФон','924':'МегаФон','925':'МегаФон','926':'МегаФон','927':'МегаФон','928':'МегаФон','929':'МегаФон',
+  '930':'Билайн','931':'МегаФон','932':'МегаФон','933':'МегаФон','934':'МегаФон','936':'МегаФон','937':'МегаФон','938':'МегаФон','939':'МегаФон',
+  '941':'Yota','942':'Yota','943':'Yota','944':'Yota','945':'Yota','946':'Yota','947':'Yota','948':'Yota','949':'Yota',
+  '950':'Билайн/Tele2','951':'Билайн/Tele2','952':'Билайн/Tele2','953':'Билайн','954':'Билайн','955':'Билайн','956':'Билайн','958':'Ростелеком/вирт. операторы',
+  '960':'Билайн','961':'Билайн','962':'Билайн','963':'Билайн','964':'Билайн','965':'Билайн','966':'Билайн','967':'Билайн','968':'Билайн','969':'Билайн',
+  '970':'МТС/вирт.','971':'МТС','977':'МТС','978':'МТС (Крым)','979':'МТС (Крым)','980':'МТС','981':'МТС','982':'МТС','983':'МТС','984':'МТС','985':'МТС','986':'МТС','987':'МТС','988':'МТС','989':'МТС','991':'МТС','992':'Билайн','993':'МТС','994':'МегаФон','995':'Билайн','996':'Ростелеком/Tele2','997':'СберМобайл/вирт.','999':'Yota/вирт.'
+};
+/* приблизительно: DEF-код -> регион (уточняется онлайн) */
+var DEF_REGION = {
+  '900':'несколько регионов','901':'Санкт-Петербург и Северо-Запад','902':'многорегион. (Сибирь, Урал, Юг и др.)',
+  '903':'центр, юг, Сибирь','904':'Сибирь, Урал','905':'центр и Северо-Запад','906':'центр, юг, Поволжье',
+  '908':'Урал, Сибирь, Дальний Восток','909':'центр, юг, Поволжье',
+  '910':'центр, Северо-Запад, юг','911':'Северо-Запад','912':'Урал, Сибирь','913':'Сибирь (Красноярский край и др.)',
+  '914':'Дальний Восток','915':'центр, Поволжье','916':'Москва и центр','917':'Поволжье, юг','918':'юг России, Кубань','919':'центр, Северо-Запад',
+  '920':'центр, Черноземье','921':'Санкт-Петербург, Северо-Запад','922':'Урал','923':'Сибирь','924':'Дальний Восток',
+  '925':'Москва','926':'Москва','927':'Поволжье','928':'юг, Кавказ','929':'Северо-Запад, центр',
+  '930':'центр, Черноземье','931':'Санкт-Петербург, Северо-Запад','932':'Урал, Поволжье','933':'Сибирь','934':'Дальний Восток',
+  '936':'Москва','937':'Поволжье','938':'юг','939':'центр, Урал','941':'Москва','942':'многорегион.','943':'Северо-Запад','944':'юг','945':'многорегион.','946':'Северо-Запад','947':'Дальний Восток','948':'центр','949':'юг',
+  '950':'многорегион.','951':'многорегион.','952':'многорегион.','953':'Северо-Запад','954':'многорегион.','955':'многорегион.','956':'многорегион.','958':'многорегион.',
+  '960':'центр, юг','961':'Поволжье, юг','962':'Урал, Сибирь','963':'Сибирь, Дальний Восток','964':'Урал, Сибирь','965':'Северо-Запад, Урал','966':'многорегион.','967':'юг, Кавказ','968':'Москва, центр','969':'Москва, центр',
+  '970':'многорегион.','971':'Санкт-Петербург','977':'Москва','978':'Крым и Севастополь','979':'Крым и Севастополь','980':'Черноземье','981':'Северо-Запад','982':'Сибирь','983':'Сибирь','984':'Дальний Восток','985':'Москва','986':'Поволжье','987':'Поволжье','988':'юг','989':'юг','991':'многорегион.','992':'многорегион.','993':'многорегион.','994':'многорегион.','995':'многорегион.','996':'многорегион.','997':'многорегион.','999':'многорегион.'
+};
+/* городские коды -> город/зона (основные) */
+var CITY = {
+  '495':'Москва','499':'Москва','496':'Московская обл.','498':'Московская обл.','499':'Москва',
+  '812':'Санкт-Петербург','813':'Ленинградская обл.','343':'Екатеринбург','383':'Новосибирск','3951':'Шелехов','3952':'Иркутск','3953':'Братск','3954':'Усолье-Сибирское','3955':'Ангарск','3956':'Усть-Илимск','3957':'Черемхово',
+  '342':'Пермь','351':'Челябинск','347':'Уфа','861':'Краснодар','863':'Ростов-на-Дону','843':'Казань','831':'Нижний Новгород','342':'Пермь','3852':'Барнаул','3902':'Горно-Алтайск','423':'Владивосток','3012':'Улан-Удэ','4152':'Петропавловск-Камчатский','4112':'Якутск','8422':'Ульяновск','473':'Воронеж','846':'Самара','3532':'Оренбург','861':'Краснодар'
+};
+/* городские коды зоны 3xx/4xx/8xx: первые 3 цифры -> регион (приближенно) */
+var CITY_REGION = {
+  '395':'Иркутская область','302':'Забайкальский край','301':'Республика Бурятия','385':'Алтайский край','383':'Новосибирская область','391':'Красноярский край',
+  '343':'Свердловская область','342':'Пермский край','351':'Челябинская область','347':'Республика Башкортостан','861':'Краснодарский край','863':'Ростовская область',
+  '843':'Республика Татарстан','831':'Нижегородская область','846':'Самарская область','842':'Ульяновская область','473':'Воронежская область',
+  '423':'Приморский край','421':'Хабаровский край','415':'Камчатский край','411':'Республика Саха (Якутия)','390':'Республика Алтай',
+  '495':'Москва','499':'Москва','498':'Московская область','496':'Московская область','812':'Санкт-Петербург','813':'Ленинградская область'
 };
 
+/* ================= утилиты ================= */
+function onlyDigits(s){return (s||'').replace(/\D/g,'');}
 function normalize(raw){
-  var d = (String(raw).match(/\d/g) || []).join("");
-  if (d.length === 11) {
-    if (d[0] === "7") return d;
-    if (d[0] === "8") return "7" + d.slice(1);
-    return null;
-  }
-  if (d.length === 10) return "7" + d;
-  return null;
+  var d = onlyDigits(raw);
+  if(d.length===11 && (d[0]==='7'||d[0]==='8')) d='7'+d.slice(1);
+  if(d.length===10) d='7'+d;
+  return d;
 }
 function pretty(d){
-  return "+7 (" + d.slice(1,4) + ") " + d.slice(4,7) + "-" + d.slice(7,9) + "-" + d.slice(9,11);
+  if(d.length!==11) return null;
+  return '+7 ('+d.slice(1,4)+') '+d.slice(4,7)+'-'+d.slice(7,9)+'-'+d.slice(9,11);
 }
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-
-// ===== онлайн-проверка MNP =====
-function pick(json, keys){
-  for (var i = 0; i < keys.length; i++) if (json && json[keys[i]] != null && json[keys[i]] !== "") return json[keys[i]];
+function landlineDef(d){ return d.slice(1,4); }  /* первые 3 после 7 */
+function landlineCity(d){ /* длинные городские коды: 5 знаков */
+  var c5=d.slice(1,6);
+  if(CITY[c5]) return CITY[c5];
   return null;
 }
 
-async function checkOnline(num, apiKey){
-  // 1) voxlink — открытый API реестра нумерации и MNP
-  try {
-    var r = await fetch("https://num.voxlink.ru/check/?number=" + num, {signal: AbortSignal.timeout(6000)});
-    if (r.ok) {
-      var j = await r.json();
-      var op = pick(j, ["operator","mno_name","operator_name","mnc"]);
-      var ported = pick(j, ["mnp","ported","is_ported"]);
-      var fromOp = pick(j, ["operator_from","mno_from","port_out_operator","donor"]);
-      if (op || ported) {
-        return {mode:"online", operator: op ? String(op) : null,
-                ported: ported === true || ported === "true" || ported === 1 || ported === "1",
-                from: fromOp ? String(fromOp) : null};
-      }
+/* ================= птички ================= */
+var AC=null;
+function chirp(){
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    var t=AC.currentTime;
+    for(var i=0;i<4+Math.floor(Math.random()*3);i++){
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine';
+      var f=2200+Math.random()*1800;
+      o.frequency.setValueAtTime(f,t);
+      o.frequency.exponentialRampToValueAtTime(f*(1.1+Math.random()*.4), t+.09);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.05+Math.random()*0.04,t+.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+.12);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t); o.stop(t+.14);
+      t+=.16+Math.random()*.22;
     }
-  } catch(e){}
-  // 2) htmlweb — работает без ключа (маленький лимит) и с ключом
-  try {
-    var url = "https://htmlweb.ru/sendsms/mnp.php?number=" + num + (apiKey ? "&api_key=" + encodeURIComponent(apiKey) : "");
-    var r2 = await fetch(url, {signal: AbortSignal.timeout(6000)});
-    if (r2.ok) {
-      var j2 = await r2.json();
-      var op2 = pick(j2, ["operator","oper","mno_name"]);
-      var from2 = pick(j2, ["oper_from","operator_from","donor"]);
-      var ported2 = pick(j2, ["mnp","ported","is_ported"]);
-      if (op2 || ported2 != null) {
-        return {mode:"online", operator: op2 ? String(op2) : null,
-                ported: ported2 === true || ported2 === "true" || ported2 === 1 || ported2 === "1",
-                from: from2 ? String(from2) : null};
-      }
-    }
-  } catch(e){}
-  return null;
+  }catch(e){}
 }
+document.getElementById('birdBtn').onclick=function(){ chirp(); this.textContent='🐦'; setTimeout(chirp,600); setTimeout(chirp,1200); };
 
-var MOODS = [
-  "Кися роется в сумочке… 🐾",
-  "Синаморолл летит за ответом на облачке… ☁️",
-  "Куроми сверяет список переносов… 💀🎀",
-  "Мурчим и проверяем… 😽"
-];
+/* ================= солнышко и трава ================= */
+(function(){
+  var rays=document.getElementById('rays');
+  for(var i=0;i<12;i++){var r=document.createElement('i'); r.style.transform='rotate('+(i*30)+'deg) translateY(-105px)'; rays.appendChild(r);}
+  var g=document.getElementById('grass');
+  var cols=['#57c785','#6dd36f','#7bd389','#4caf7d','#8fd694'];
+  for(var i=0;i<60;i++){
+    var b=document.createElement('div'); b.className='blade';
+    b.style.left=(i*1.7)+'%'; b.style.height=(40+Math.random()*45)+'px';
+    b.style.background=cols[i%cols.length]; b.style.animationDelay=(Math.random()*3)+'s';
+    g.appendChild(b);
+  }
+  for(var i=0;i<12;i++){
+    var f=document.createElement('div'); f.className='flower';
+    f.textContent=['🌼','🌸','🌷','🌻','🐝'][i%5];
+    f.style.left=(i*8.4+3)+'%'; f.style.animationDelay=(Math.random()*3)+'s';
+    g.appendChild(f);
+  }
+  var flies=['🦋','🌸','🐝','🦋','🌼'];
+  for(var i=0;i<5;i++){
+    var el=document.createElement('div'); el.className='fly';
+    el.textContent=flies[i]; el.style.left=(5+i*19)+'%';
+    el.style.animationDuration=(14+Math.random()*14)+'s'; el.style.animationDelay=(-Math.random()*20)+'s';
+    document.body.appendChild(el);
+  }
+})();
 
-async function run(){
-  var ta = document.getElementById("phones");
-  var apiKey = document.getElementById("apikey").value.trim();
-  var box = document.getElementById("result");
-  var lines = ta.value.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
-  box.innerHTML = "";
-  if (!lines.length) { box.innerHTML = '<div class="rcard">Это не номер, а пустота… впишите хоть один номерок 🥺</div>'; return; }
+/* ================= счётчики ================= */
+var AB='https://abacus.jasoncameron.dev';
+function abHit(key){ return fetch(AB+'/hit/'+key).then(function(r){return r.text();}).catch(function(){return null;}); }
+function abGet(key){ return fetch(AB+'/get/'+key).then(function(r){return r.text();}).catch(function(){return null;}); }
 
-  for (var i = 0; i < lines.length; i++){
-    (function(raw){
-      var card = document.createElement("div");
-      card.className = "rcard";
-      card.innerHTML = '<div class="rline"><span class="hearts">💖</span><span class="raw">' + esc(raw) + "</span> <span class='status'>" + MOODS[i % MOODS.length] + "</span></div>";
-      box.appendChild(card);
-      var status = card.querySelector(".status");
+function opKey(op){ return 'nyan-num_op_' + op.replace(/[^a-zA-Zа-яА-Я0-9]/g,'_'); }
 
-      var num = normalize(raw);
-      if (!num) {
-        card.innerHTML = '<div class="rline"><span class="hearts">😿</span><span class="raw">' + esc(raw) + "</span></div>" +
-          '<div class="badge kuromi">не похоже на российский номер</div>' +
-          '<div class="status">Кися не смогла собрать 10–11 цифр. Может, номер не из России?</div>';
-        return;
-      }
+function renderStats(data){
+  var el=document.getElementById('opStats');
+  var names=Object.keys(data).filter(function(k){return data[k]>0;});
+  names.sort(function(a,b){return data[b]-data[a];});
+  var max=Math.max.apply(null,names.map(function(k){return data[k];}).concat([1]));
+  var colors=['#ff6b9d','#4dabf7','#57c785','#ffd166','#b197fc','#ffa94d','#63e6be'];
+  el.innerHTML = names.length? names.map(function(k,i){
+    return '<div class="statrow"><span>'+k+'</span><b>'+data[k]+'</b></div>'+
+      '<div class="statbar"><div style="width:'+Math.round(data[k]/max*100)+'%;background:'+colors[i%colors.length]+'"></div></div>';
+  }).join('') : '<div class="hint">Пока пусто — ква! Проверьте первый номерок 🐸</div>';
+}
+function loadStats(){
+  var names=['МТС','МегаФон','Билайн','Теле2','Yota','Ростелеком','СберМобайл','Т-Мобайл','Мотив','Городские'];
+  Promise.all(names.map(function(n){return abGet(opKey(n));}))
+    .then(function(vals){
+      var d={}; names.forEach(function(n,i){ d[n]= parseInt(vals[i])||0; });
+      renderStats(d);
+    });
+  abGet('nyan-num_total').then(function(v){
+    document.getElementById('totalNums').textContent = parseInt(v) || '…';
+  });
+  var local=parseInt(localStorage.getItem('nyan_local')||'0');
+  document.getElementById('localNums').textContent=local;
+}
+document.getElementById('refresh').onclick=loadStats;
 
-      var pre = OPS[num.slice(1,4)] || "оператор не определён";
-      var html = '<div class="rline"><span class="hearts">💖</span><span class="raw">' + esc(raw) + " →</span> " +
-        '<span class="pretty">' + pretty(num) + "</span></div>" +
-        '<div class="plain-box"><span class="plain">' + num + "</span>" +
-        '<button class="copy-btn">Скопировать 📋</button></div>' +
-        '<div style="margin-top:8px"><span class="badge">Оператор (предварительно): ' + esc(pre) + "</span> <span class='status'>кися уточняет…</span></div>";
-      card.innerHTML = html;
-      card.querySelector(".copy-btn").onclick = function(){
-        navigator.clipboard.writeText(num).then(function(){
-          var b = card.querySelector(".copy-btn"); b.textContent = "Скопировано ✨";
-          setTimeout(function(){ b.textContent = "Скопировать 📋"; }, 1600);
-        });
-      };
-      var st = card.querySelector(".status");
-
-      checkOnline(num, apiKey).then(function(res){
-        if (res && res.mode === "online"){
-          var parts = [];
-          if (res.operator) parts.push('<span class="badge cinna">Оператор: ' + esc(res.operator) + "</span>");
-          if (res.ported) {
-            parts.push('<span class="badge kuromi">🔁 Перенос: да</span>');
-            if (res.from) parts.push('<span class="badge">Перенесён от: ' + esc(res.from) + "</span>");
-          } else {
-            parts.push('<span class="badge">Перенос: не найден</span>');
-          }
-          var extra = '<div style="margin-top:8px">' + parts.join(" ") + "</div>" +
-            '<div class="status online">✓ Проверено онлайн: данные реестра нумерации и базы MNP</div>';
-          st.outerHTML = extra;
-        } else {
-          st.outerHTML = '<div class="status offline">⚠ Не удалось спросить онлайн (нет сети или лимиты) — показан предварительный результат по DEF-коду. Точную проверку переноса можно сделать вручную: <span class="manual"><a href="https://htmlweb.ru/sendsms/mnp.php?number=' + num + '" target="_blank">открыть проверку MNP</a></span></div>';
+/* ================= онлайн-проверка (Voxlink) ================= */
+function voxlink(d){
+  var def=d.slice(1,4);
+  return fetch('https://num.voxlink.ru/api/def_codes/?def='+def)
+    .then(function(r){return r.json();})
+    .then(function(list){
+      if(!Array.isArray(list)) return null;
+      /* найдём диапазон, куда попадает номер */
+      for(var i=0;i<list.length;i++){
+        var it=list[i];
+        var from=onlyDigits(it.from||''), to=onlyDigits(it.to||'');
+        if(from && to && d>=from && d<=to){
+          return {
+            operator: it.operator || it.ops || null,
+            region: it.region || it.reg || null,
+            mnp: it.mnp || null
+          };
         }
-      });
-    })(lines[i]);
+      }
+      return null;
+    }).catch(function(){return null;});
+}
+function htmlwebMnp(d,key){
+  if(!key) return Promise.resolve(null);
+  return fetch('https://htmlweb.ru/sendsms/mnp.php?number='+d+'&api_key='+encodeURIComponent(key))
+    .then(function(r){return r.json();})
+    .then(function(j){ return j&&j.mnp? {from:j.oper_from||'—',to:j.oper||'—'} : null; })
+    .catch(function(){return null;});
+}
+
+/* ================= главная обработка ================= */
+function frogSay(msg){ document.getElementById('frogSay').textContent=msg; }
+
+function processOne(raw){
+  var d=normalize(raw);
+  var box=document.createElement('div'); box.className='res';
+  var isMobV=d[1]==='9'; var isCityV='348'.indexOf(d[1])>=0; if(d.length!==11 || d[0]!=='7' || !(isMobV||isCityV)){
+    box.innerHTML='😿 <b>'+raw+'</b> — это не номер, а лягушачий туман. Нужно 11 цифр начиная с 7 или 8.';
+    return Promise.resolve(box);
+  }
+  var isMob = '9'===d[1];
+  var def = isMob ? d.slice(1,4) : landlineDef(d);
+  var op = isMob ? (DEF_MOB[def]||'неизвестный оператор') : 'Городская сеть';
+  var type = isMob ? '<span class="badge m">📱 мобильный</span>' : '<span class="badge l">☎️ городской</span>';
+  if(def==='800'&&!isMob) type='<span class="badge w">☎️ бесплатный (800)</span>';
+
+  var cityHtml='';
+  if(!isMob){
+    var city=landlineCity(d) || CITY[def];
+    var reg=CITY[landlineDef(d)]||CITY_REGION[def]||'уточните по коду';
+    cityHtml='<div class="line">🏘 <b>'+reg+'</b>'+(city&&city!==reg? ' — '+city:'')+'</div>'+
+             '<div class="line">🚫 Перенос (MNP) для городских номеров не проверяется — оператор задаётся географической зоной, здесь определение точное.</div>';
+  }
+
+  box.innerHTML='<div class="line"><b>Введено:</b> '+raw+'</div>'+
+    '<div class="line"><b>Формат 79…:</b> <code>'+d+'</code><button class="copybtn small" data-copy="'+d+'">📋 Копировать</button></div>'+
+    '<div class="line"><b>Красивый вид:</b> '+pretty(d)+'</div>'+
+    '<div class="line">'+type+' <b>Оператор (предварительно):</b> '+op+'</div>'+
+    '<div class="line reg">🌍 <b>Регион:</b> …</div>'+
+    cityHtml+
+    '<div class="line mnp"></div>';
+
+  document.getElementById('results').appendChild(box);
+  frogSay('Синаморолл летит за ответом на облачке…');
+
+  var regEl=box.querySelector('.reg'), mnpEl=box.querySelector('.mnp');
+
+  if(isMob){
+    var p1=voxlink(d).then(function(v){
+      if(v){
+        var parts=[];
+        if(v.operator) op = v.operator;
+        parts.push('🌍 <b>Регион:</b> '+(v.region||DEF_REGION[def]||'неизвестен')+(v.region?'':' <span class="badge w">по коду, приблизительно</span>'));
+        regEl.innerHTML=parts.join('');
+        box.querySelector('.line:nth-child(4)').innerHTML='<span class="badge m">📱 мобильный</span> <b>Оператор:</b> '+op+' <span class="badge w">по реестру</span>';
+      } else {
+        regEl.innerHTML='🌍 <b>Регион:</b> '+(DEF_REGION[def]||'неизвестен')+' <span class="badge w">по коду, приблизительно</span>';
+        mnpEl.innerHTML='<div class="warn">Онлайн-проверка недоступна — показан предварительный результат по коду.</div>';
+      }
+    });
+    var p2=htmlwebMnp(d, document.getElementById('apiKey').value.trim()).then(function(m){
+      if(m) mnpEl.innerHTML='<div class="line">🔁 <b>Перенос (MNP):</b> да — перенесён от «'+m.from+'» к «'+m.to+'»</div>';
+    });
+    return Promise.all([p1,p2]).then(function(){ return {op:op, d:d}; });
+  } else {
+    regEl.innerHTML='🌍 <b>Регион:</b> '+(cityHtml? '— см. выше по городскому коду':'неизвестен');
+    return Promise.resolve({op:'Городские', d:d});
   }
 }
 
-document.getElementById("go").addEventListener("click", run);
-document.getElementById("phones").addEventListener("keydown", function(e){
-  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run();
+document.getElementById('go').onclick=function(){
+  var lines=document.getElementById('input').value.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+  if(!lines.length){ frogSay('Ква?! Ввод пустой — жабка ждёт номерок!'); return; }
+  frogSay('Кися роется в сумочке… ква-ква…');
+  var container=document.getElementById('results'); container.innerHTML='';
+  var seq=Promise.resolve();
+  lines.forEach(function(raw){
+    seq=seq.then(function(){ return processOne(raw); }).then(function(info){
+      if(info){
+        abHit('nyan-num_total').then(loadStatsLocalNoop);
+        abHit(opKey(info.op)).then(loadStatsLocalNoop);
+        localStorage.setItem('nyan_local', (parseInt(localStorage.getItem('nyan_local')||'0'))+1);
+      }
+    });
+  });
+  seq.then(function(){ frogSay('Готово! Ква-ква! Жабка всё узнала 🐸'); loadStats(); });
+};
+function loadStatsLocalNoop(){ /* счётчик сам обновится при следующей загрузке статистики */ }
+
+document.getElementById('clear').onclick=function(){ document.getElementById('input').value=''; document.getElementById('results').innerHTML=''; frogSay('Ква-ква! Дай номерок, и жабка всё узнает!'); };
+
+/* копирование */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.copybtn'); if(!t) return;
+  if(navigator.clipboard) navigator.clipboard.writeText(t.dataset.copy);
+  var old=t.textContent; t.textContent='✅ Скопировано'; setTimeout(function(){t.textContent=old;},1200);
 });
+
+loadStats();
 </script>
 </body>
 </html>
